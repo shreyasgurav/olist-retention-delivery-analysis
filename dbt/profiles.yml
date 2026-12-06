@@ -1,0 +1,9 @@
+# Kept inside the repo so `dbt build --profiles-dir .` works on a fresh clone.
+# The database path is relative to this dbt/ folder.
+olist:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('OLIST_DUCKDB_PATH', '../warehouse/olist.duckdb') }}"
+      threads: 4

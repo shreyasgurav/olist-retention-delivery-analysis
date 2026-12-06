@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      One row per order. Valid order = not canceled or unavailable. Order value = items + freight (GMV).
+      Delivery fields are filled only for delivered orders. delay_days > 0 means late.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_unique_id
+        description: The real person. Joins to dim_customers for valid orders.
+        tests: [not_null]
+      - name: purchase_month
+        tests: [not_null]
+      - name: order_value
+        description: Sum of item prices plus freight.
+      - name: delay_days
+        description: Delivered date minus estimated date in days. Positive means late.
+      - name: is_bad_review
+        description: True when review_score is 1 or 2.
+
+  - name: fct_order_items
+    description: One row per item line with order, product and seller context.
+    tests:
+      - dbt_utils_free_unique_combination:
+          arguments:
+            columns: [order_id, order_item_id]
+    columns:
+      - name: product_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_products'), field: product_id}}
+      - name: seller_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_sellers'), field: seller_id}}
+      - name: category
+        tests: [not_null]
+
+  - name: dim_customers
+    description: One row per person (customer_unique_id) with at least one valid order.
+    columns:
+      - name: customer_unique_id
+        tests: [unique, not_null]
+      - name: cohort_month
+        description: Month of the first valid order.
+        tests: [not_null]
+      - name: is_repeat_customer
+        description: Bought on 2 or more different days.
+      - name: first_order_id
+        tests:
+          - relationships: {arguments: {to: ref('fct_orders'), field: order_id}}
+
+  - name: dim_sellers
+    columns:
+      - name: seller_id
+        tests: [unique, not_null]
+
+  - name: dim_products
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [unique, not_null]

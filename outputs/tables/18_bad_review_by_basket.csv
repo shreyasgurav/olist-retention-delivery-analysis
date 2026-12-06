@@ -1,0 +1,4 @@
+basket_type,orders,pct_of_orders,bad_review_pct,late_pct,avg_review
+1. one item,86296,90.06,11.3,6.8,4.21
+2. one seller with two or more items,8267,8.63,23.6,5.8,3.75
+3. two or more sellers,1261,1.32,47.2,1.0,2.86

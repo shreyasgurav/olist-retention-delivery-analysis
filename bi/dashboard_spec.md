@@ -53,6 +53,14 @@ SWITCH ( TRUE (),
 )
 ```
 
+## As built
+
+The first version of the dashboard follows this spec with a few differences:
+- **Page 1:** category chart uses `Item GMV` (see `dax_measures.md`). Monthly orders chart was left out; GMV by month is enough.
+- **Page 2:** the "new vs repeat customers" chart was left out, and the takeaway text sits in a text box. The retention curve is weighted across cohorts.
+- **Page 3:** no `Avg Delivery Days` card (cards are Late %, Bad Review %, Avg Review, Delivered Orders). Late % by state is a bar chart of the 15 highest states. The seller table is filtered to the 49 `at_risk` sellers. The filter bar was not added to every page.
+- Screenshots are in `docs/images/dashboard_page1.png` to `dashboard_page3.png`.
+
 ## Checks before taking screenshots
 - With no filters, GMV should show 15,735,527 BRL and Valid Orders 98,207 (same as `outputs/tables/01_headline_kpis.csv`).
 - Late % should show 6.77% (same as `09_delivery_overview.csv`).

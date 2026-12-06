@@ -98,7 +98,19 @@ To browse the dbt documentation and lineage graph: `make docs`.
 ## Dashboard and memo
 
 - **Memo:** [docs/memo.md](docs/memo.md), one page for decision makers.
-- **Dashboard:** three pages (executive overview, customers and retention, delivery and sellers). The data model, DAX measures and page layout are in [bi/](bi/). Screenshots will be added to `docs/images/` once the dashboard is built.
+- **Dashboard:** three pages built in Power BI (service, web). The data model, DAX measures and page layout are in [bi/](bi/). The Power BI file is not committed because I built it in the browser, so the screenshots below are the record of it. The data behind it is rebuilt by `scripts/export_bi.py`.
+
+**Page 1. Overview:** GMV, orders, AOV, customers, repeat rate, monthly GMV, top categories, payment mix.
+
+![Dashboard page 1](docs/images/dashboard_page1.png)
+
+**Page 2. Customers and retention:** cohort heatmap, average retention curve, customer and revenue share by RFM segment.
+
+![Dashboard page 2](docs/images/dashboard_page2.png)
+
+**Page 3. Delivery and sellers:** late rate by state and month, bad review rate by delay, and the 49 at-risk sellers.
+
+![Dashboard page 3](docs/images/dashboard_page3.png)
 
 ## Project layout
 

@@ -50,5 +50,24 @@ def main() -> None:
     print(f"cohort_retention: {len(cohort):,} rows")
 
 
+def make_workbook() -> None:
+    """One Excel file with one sheet per table, for Power BI in the browser.
+
+    The browser version turns each uploaded CSV into a separate dataset that cannot be joined.
+    An Excel file with several sheets becomes ONE dataset, so relationships can be added.
+    """
+    path = BI_EXPORTS / "olist_dashboard.xlsx"
+    with pd.ExcelWriter(path, engine="xlsxwriter") as xl:
+        for name in ["fct_orders", "fct_order_items", "dim_customers", "dim_sellers",
+                     "dim_products", "dim_date", "cohort_retention"]:
+            df = pd.read_csv(BI_EXPORTS / f"{name}.csv")
+            for col in df.columns:
+                if col.endswith("_at") or col in ("purchase_date", "purchase_month", "cohort_month", "date_day", "month_start"):
+                    df[col] = pd.to_datetime(df[col], errors="coerce")
+            df.to_excel(xl, sheet_name=name, index=False)
+    print(f"workbook: {path.name}, {path.stat().st_size / 1e6:.1f} MB")
+
+
 if __name__ == "__main__":
     main()
+    make_workbook()

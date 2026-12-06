@@ -41,4 +41,4 @@ select
     end as seller_flag
 from scored
 where delivered_orders >= 30
-order by revenue_brl desc
+order by revenue_brl desc, seller_id

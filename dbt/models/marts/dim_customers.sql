@@ -8,8 +8,8 @@ with valid as (
 first_order as (
     select
         customer_unique_id,
-        arg_min(order_id, purchased_at)        as first_order_id,
-        arg_min(customer_state, purchased_at)  as state
+        arg_min(order_id, (purchased_at, order_id))       as first_order_id,
+        arg_min(customer_state, (purchased_at, order_id)) as state
     from valid
     group by 1
 ),

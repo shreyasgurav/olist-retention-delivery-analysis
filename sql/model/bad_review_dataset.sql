@@ -7,8 +7,8 @@
 with items as (
     select
         order_id,
-        arg_max(category, price)            as main_category,
-        arg_max(seller_state, price)        as seller_state,
+        arg_max(category, (price, order_item_id))          as main_category,
+        arg_max(seller_state, (price, order_item_id))      as seller_state,
         max(seller_customer_km)             as max_distance_km,
         max(shipping_limit_at)              as shipping_limit_at
     from marts.fct_order_items
@@ -17,8 +17,8 @@ with items as (
 product_info as (
     select
         i.order_id,
-        arg_max(p.photos_qty, i.price)          as photos_qty,
-        arg_max(p.description_length, i.price)  as description_length,
+        arg_max(p.photos_qty, (i.price, i.order_item_id))         as photos_qty,
+        arg_max(p.description_length, (i.price, i.order_item_id))  as description_length,
         sum(p.weight_g)                         as total_weight_g
     from staging.stg_order_items i
     join marts.dim_products p using (product_id)
@@ -60,3 +60,4 @@ left join product_info p using (order_id)
 where o.is_delivered
   and o.has_review
   and o.purchase_date between date '2017-01-01' and date '2018-07-31'
+order by o.order_id  -- fixed row order so the model gives the same result every run

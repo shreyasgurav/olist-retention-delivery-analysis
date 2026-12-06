@@ -11,5 +11,5 @@ select
 from marts.fct_order_items
 where is_valid_order
 group by 1
-order by gmv_brl desc
+order by gmv_brl desc, category
 limit 15

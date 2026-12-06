@@ -11,4 +11,4 @@ from marts.fct_orders
 where is_delivered
 group by 1
 having count(*) >= 300
-order by late_pct desc
+order by late_pct desc, 1

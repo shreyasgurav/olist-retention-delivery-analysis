@@ -12,4 +12,4 @@ from marts.fct_order_items
 where is_delivered
 group by 1
 having count(distinct order_id) >= 500
-order by late_pct desc
+order by late_pct desc, 1

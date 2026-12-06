@@ -21,7 +21,7 @@ payments as (
         order_id,
         sum(payment_value)                    as payment_value,
         max(payment_installments)             as installments,
-        arg_max(payment_type, payment_value)  as main_payment_type,
+        arg_max(payment_type, (payment_value, payment_type)) as main_payment_type,
         count(*)                              as payment_lines
     from {{ ref('stg_order_payments') }}
     group by 1

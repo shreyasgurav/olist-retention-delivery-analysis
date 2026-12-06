@@ -10,4 +10,4 @@ from staging.stg_order_payments p
 join marts.fct_orders o using (order_id)
 where o.is_valid_order
 group by 1
-order by amount_brl desc
+order by amount_brl desc, payment_type

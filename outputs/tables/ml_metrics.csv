@@ -1,7 +1,7 @@
 feature_set,test_bad_rate,model,pr_auc,roc_auc,precision_at_0.5,recall_at_0.5,precision_top10pct,recall_top10pct
-at_dispatch,0.1059,rule: missed_shipping_limit,0.1169,0.5321,0.1925,0.1273,0.1656,0.1564
-at_dispatch,0.1059,logreg,0.2172,0.6541,0.1785,0.5009,0.2673,0.2525
-at_dispatch,0.1059,gboost,0.2341,0.6622,0.1792,0.5153,0.2736,0.2584
-at_delivery,0.1059,rule: is_late,0.1891,0.5878,0.5303,0.1962,0.2595,0.2451
-at_delivery,0.1059,logreg,0.3158,0.714,0.3456,0.3861,0.3784,0.3574
-at_delivery,0.1059,gboost,0.3486,0.7138,0.3274,0.4395,0.3882,0.3666
+at_dispatch,0.1059,rule: missed_shipping_limit,0.1169,0.5321,0.1925,0.1273,0.1668,0.1575
+at_dispatch,0.1059,logreg,0.2172,0.6541,0.1786,0.5017,0.2662,0.2514
+at_dispatch,0.1059,gboost,0.2342,0.6586,0.1788,0.5215,0.2697,0.2547
+at_delivery,0.1059,rule: is_late,0.1891,0.5878,0.5303,0.1962,0.265,0.2503
+at_delivery,0.1059,logreg,0.3157,0.7139,0.3464,0.3865,0.378,0.357
+at_delivery,0.1059,gboost,0.3439,0.7096,0.3297,0.4321,0.3839,0.3625

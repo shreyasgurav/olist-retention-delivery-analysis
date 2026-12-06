@@ -1,0 +1,8 @@
+segment,customers,revenue_brl,avg_recency_days,avg_spend_brl,pct_customers,pct_revenue
+Repeat buyers,1482,481556.73,125.71,324.94,1.56,3.06
+Lapsed repeat buyers,582,181332.37,370.36,311.57,0.61,1.15
+New high spenders,14793,4488545.94,95.0,303.42,15.57,28.53
+New low spenders,22198,1623125.37,92.87,73.12,23.37,10.32
+Cooling down,18619,2857881.05,223.57,153.49,19.6,18.16
+Lost high spenders,14274,4423308.96,398.42,309.89,15.03,28.11
+Lost low spenders,23042,1679610.15,399.59,72.89,24.26,10.67

@@ -1,0 +1,5 @@
+payment_type,orders,amount_brl,pct_of_amount,avg_installments
+credit_card,75618,12350043.0,78.47,3.51
+boleto,19539,2826802.0,17.96,1.0
+voucher,3745,349874.0,2.22,1.0
+debit_card,1515,212418.0,1.35,1.0

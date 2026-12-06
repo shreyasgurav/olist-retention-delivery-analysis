@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data (download with scripts/download_data.py, never commit raw files)
+data/raw/
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+bi/exports/*.csv
+bi/exports/*.parquet
+
+# dbt build folders
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+logs/
+
+# Secrets and OS files
+.env
+kaggle.json
+.DS_Store
